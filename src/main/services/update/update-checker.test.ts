@@ -5,8 +5,8 @@ import type { UpdateFetch } from './update-checker.ts';
 const release = (tag: string): string =>
   JSON.stringify({
     tag_name: tag,
-    html_url: `https://github.com/vdelacou/ask-marcel-studio/releases/tag/${tag}`,
-    assets: [{ name: 'Ask-Marcel-Studio.dmg', browser_download_url: `https://github.com/vdelacou/ask-marcel-studio/releases/download/${tag}/app.dmg` }],
+    html_url: `https://github.com/ask-marcel/ask-marcel-studio/releases/tag/${tag}`,
+    assets: [{ name: 'Ask-Marcel-Studio.dmg', browser_download_url: `https://github.com/ask-marcel/ask-marcel-studio/releases/download/${tag}/app.dmg` }],
   });
 
 const okFetch =
@@ -16,13 +16,13 @@ const okFetch =
 
 describe('checking for a newer release', () => {
   test('before any refresh, the status is the running version and no update', () => {
-    const checker = createUpdateChecker({ fetch: okFetch(release('v0.1.0')), repo: 'vdelacou/ask-marcel-studio', currentVersion: '0.1.0', timeoutMs: 10_000 });
+    const checker = createUpdateChecker({ fetch: okFetch(release('v0.1.0')), repo: 'ask-marcel/ask-marcel-studio', currentVersion: '0.1.0', timeoutMs: 10_000 });
 
     expect(checker.current()).toEqual({ current: '0.1.0', updateAvailable: false });
   });
 
   test('a newer release becomes available, with its dmg', async () => {
-    const checker = createUpdateChecker({ fetch: okFetch(release('v0.2.0')), repo: 'vdelacou/ask-marcel-studio', currentVersion: '0.1.0', timeoutMs: 10_000 });
+    const checker = createUpdateChecker({ fetch: okFetch(release('v0.2.0')), repo: 'ask-marcel/ask-marcel-studio', currentVersion: '0.1.0', timeoutMs: 10_000 });
 
     const status = await checker.refresh();
 

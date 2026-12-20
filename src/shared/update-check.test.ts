@@ -53,7 +53,7 @@ describe('comparing versions', () => {
 describe('parsing a GitHub release', () => {
   const release = {
     tag_name: 'v0.2.0',
-    html_url: 'https://github.com/vdelacou/ask-marcel-studio/releases/tag/v0.2.0',
+    html_url: 'https://github.com/ask-marcel/ask-marcel-studio/releases/tag/v0.2.0',
     assets: [
       { name: 'Ask-Marcel-Studio-0.2.0.dmg', browser_download_url: 'https://github.com/x/y/releases/download/v0.2.0/app.dmg' },
       { name: 'notes.txt', browser_download_url: 'https://github.com/x/y/notes.txt' },
@@ -63,7 +63,7 @@ describe('parsing a GitHub release', () => {
   test('the tag, url and assets are read', () => {
     const parsed = parseRelease(release);
     expect(parsed?.tag).toBe('v0.2.0');
-    expect(parsed?.releaseUrl).toBe('https://github.com/vdelacou/ask-marcel-studio/releases/tag/v0.2.0');
+    expect(parsed?.releaseUrl).toBe('https://github.com/ask-marcel/ask-marcel-studio/releases/tag/v0.2.0');
     expect(parsed?.assets).toHaveLength(2);
   });
 

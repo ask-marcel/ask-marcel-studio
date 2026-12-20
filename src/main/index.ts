@@ -185,7 +185,7 @@ const BACKGROUND_TRANSCRIPT_MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000;
 
 // Where releases are published, and how the update check is leashed: a 10s deadline per
 // request, and one check a day. The build is unsigned, so this only ever informs.
-const UPDATE_REPO = 'vdelacou/ask-marcel-studio';
+const UPDATE_REPO = 'ask-marcel/ask-marcel-studio';
 const UPDATE_TIMEOUT_MS = 10 * 1000;
 const UPDATE_INTERVAL_MS = 24 * 60 * 60 * 1000;
 

@@ -17,7 +17,7 @@ export type UpdateFetch = (url: string, init: { readonly headers: Record<string,
 
 export type UpdateCheckerDeps = {
   readonly fetch: UpdateFetch;
-  // owner/name, e.g. vdelacou/ask-marcel-studio.
+  // owner/name, e.g. ask-marcel/ask-marcel-studio.
   readonly repo: string;
   readonly currentVersion: string;
   readonly timeoutMs: number;
