@@ -1,5 +1,8 @@
 # Develop Ask Marcel Studio
 
+What you need, the scripts, the packages for the Mac, the layout and the tests. The front page is the
+[README](../README.md). Paths on this page start at the root of the repository.
+
 ## Requirements
 
 - [Bun](https://bun.sh) 1.3+ (package manager and unit-test runner)
@@ -10,13 +13,14 @@
   continues without it.
 
 Running the app needs no separate Node install: Electron ships its own runtime. It has no
-postinstall, so `bun install` is fast and the ~124MB binary downloads on the first `bun run dev`
-instead (about two minutes, once).
+postinstall, so `bun install` is fast. Get the ~124MB binary one time with
+`bunx --bun install-electron`: without it, `bun run dev` stops with "Electron uninstall".
 
 ## Install and run
 
 ```bash
-bun install     # electron downloads its binary lazily on first `dev`
+bun install
+bunx --bun install-electron   # one time: the electron binary
 bun run dev     # opens the app with renderer HMR
 ```
 
@@ -150,7 +154,7 @@ they are prop-in/JSX-out by construction (atelier rule 21) and are verified by l
 
 ## Contributing
 
-This repo follows the [atelier](.claude/skills/atelier) standard. Before changing anything:
+This repo follows the [atelier](../.claude/skills/atelier) standard. Before changing anything:
 
 - `.claude/PLAN.md` — the current plan; resume from its first unchecked step.
 - `.claude/LESSONS.md` — append-only memory. Several non-obvious traps are recorded there
