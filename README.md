@@ -1,26 +1,50 @@
 # Ask Marcel Studio
 
-A personal desktop AI studio: add models, add skills, and talk to one agent that always has
-your Microsoft 365 in reach. A radically simplified Cherry Studio, stripped to three surfaces.
+![Ask Marcel Studio: a desktop app of his own for Marcel. Early work, not released yet.](docs/preview.png)
 
-Electron + React, MIT licensed. Built to the atelier engineering standard.
+**Early work. Not released yet: there is nothing to download.**
 
-> **Status: M10 complete — the app an office employee can actually live in.** Add a provider in
-> settings and you get a working agent conversation: replies as markdown, tool calls labelled in
-> plain words ("Reading your last 5 emails") rather than by tool name, delegated helpers showing
-> their steps, a transcript that survives switching away mid-answer, and a Stop button. The sidebar
-> marks which conversations are thinking and which have a reply you have not read. Attach files with
-> the + button or by dropping them anywhere on the conversation; type `/` to invoke a skill by name;
-> pick a different model per conversation when you have more than one, and a new conversation
-> opens on the last model you picked.
->
-> Settings is where the rest lives: models (an API key, an OpenAI-compatible endpoint, or your Claude
-> plan), skills (editable, including the built-in ones, with the
-> original a click away), the helpers the agent delegates to, your email signature and writing voice,
-> what the app remembers about your own vocabulary, and Microsoft 365, where you can switch off whole
-> areas the agent may not touch. A dot beside Settings says whether your sign-in is actually working.
->
-> The agent's shell is guarded: it cannot delete outside the conversation's own folder, touch the
-> machine, or sign in to Microsoft 365 on your behalf. Only packaging (M6) is not built yet. See
-> `docs/PLAN.md` for the milestone plan and `.claude/PLAN.md` for the current run.
+Ask Marcel Studio will be a desktop app of its own for Marcel. You choose an AI model and write in
+one conversation, and he can read your Microsoft 365 mail, calendar and files.
 
+> **Do you want to use Marcel today?** Go to [www.ask-marcel.com](https://www.ask-marcel.com). You
+> do not need this repository.
+
+## Run it from the source
+
+This is for developers. You need a Mac, [Git](https://git-scm.com) and [Bun](https://bun.sh) 1.3 or
+newer. It is not tested on Windows or Linux.
+
+```bash
+git clone https://github.com/ask-marcel/ask-marcel-studio.git
+cd ask-marcel-studio
+bun install
+bunx --bun install-electron
+bun run dev
+```
+
+The fourth line downloads about 124 MB. When the window opens, add an AI model in Settings: with an
+API key, or with your Claude plan.
+
+**Be careful:** the agent in the app can run commands on your computer and does not ask first. The
+app blocks some dangerous ones, for example a delete outside the folder of the conversation.
+[Read what it blocks](docs/HOW-IT-WORKS.md#guardrails).
+
+## More
+
+- [How it works](docs/HOW-IT-WORKS.md): models, skills, what runs by itself
+- [Develop](docs/DEVELOP.md): scripts, layout, tests, packages for the Mac
+- [The first plan](docs/PLAN.md)
+
+## The Ask Marcel family
+
+| Repository | For whom | What it is |
+|:---|:---|:---|
+| [ask-marcel](https://github.com/ask-marcel/ask-marcel) | Everybody: start here | The teammate who prepares your Microsoft 365 work |
+| [ask-marcel-office-cli](https://github.com/ask-marcel/ask-marcel-office-cli) | Developers of AI agents | Microsoft 365 on the command line, for AI agents |
+| [ask-marcel-office-sync](https://github.com/ask-marcel/ask-marcel-office-sync) | Developers, power users | Your Microsoft 365 as Markdown files, on your computer |
+| [ask-marcel-landing-page](https://github.com/ask-marcel/ask-marcel-landing-page) | Contributors | The website [www.ask-marcel.com](https://www.ask-marcel.com) |
+
+## Licence
+
+[MIT](LICENSE)
