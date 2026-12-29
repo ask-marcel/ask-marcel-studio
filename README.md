@@ -27,8 +27,7 @@ The fourth line downloads about 124 MB. When the window opens, add an AI model i
 API key, or with your Claude plan.
 
 **Be careful:** the agent in the app can run commands on your computer and does not ask first. The
-app blocks some dangerous ones, for example a delete outside the folder of the conversation.
-[Read what it blocks](docs/HOW-IT-WORKS.md#guardrails).
+app blocks some dangerous ones, but not all. [Read what it blocks](docs/HOW-IT-WORKS.md#guardrails).
 
 ## More
 
@@ -45,6 +44,6 @@ app blocks some dangerous ones, for example a delete outside the folder of the c
 | [ask-marcel-office-sync](https://github.com/ask-marcel/ask-marcel-office-sync) | Developers, power users | Your Microsoft 365 as Markdown files, on your computer |
 | [ask-marcel-landing-page](https://github.com/ask-marcel/ask-marcel-landing-page) | Contributors | The website [www.ask-marcel.com](https://www.ask-marcel.com) |
 
-## Licence
+## Licence and security
 
-[MIT](LICENSE)
+[MIT](LICENSE). Did you find a security problem? [Report it in private](SECURITY.md).
